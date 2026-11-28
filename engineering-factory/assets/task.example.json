@@ -1,0 +1,12 @@
+{
+  "id":"EF-001",
+  "owner":"backend",
+  "dependencies":["EF-ARCH-001"],
+  "scope":["apps/backend"],
+  "acceptance_ids":["AC-001"],
+  "contract_revision":"<full Git SHA>",
+  "expected_outputs":["implementation, migration, tests, evidence"],
+  "test_commands":["<actual project command>"],
+  "status":"pending",
+  "handoff":{"revision":null,"evidence":[],"blockers":[]}
+}

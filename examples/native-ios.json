@@ -1,0 +1,1 @@
+{"name":"native-client","surfaces":["mobile"],"mobile_stack":"native","mobile_targets":["ios"],"new_product":false,"scopes":{},"max_parallel":2}

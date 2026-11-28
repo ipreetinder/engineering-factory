@@ -1,0 +1,316 @@
+{
+  "version": 2,
+  "repositories": {
+    "agency": {
+      "url": "https://github.com/msitarzewski/agency-agents.git",
+      "default_ref": "HEAD"
+    },
+    "superpowers": {
+      "url": "https://github.com/obra/superpowers.git",
+      "default_ref": "HEAD"
+    },
+    "bmad": {
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD.git",
+      "default_ref": "HEAD"
+    },
+    "impeccable": {
+      "url": "https://github.com/pbakaus/impeccable.git",
+      "default_ref": "HEAD"
+    },
+    "expo": {
+      "url": "https://github.com/expo/skills.git",
+      "default_ref": "HEAD"
+    },
+    "gstack": {
+      "url": "https://github.com/garrytan/gstack.git",
+      "default_ref": "HEAD"
+    },
+    "founder": {
+      "url": "https://github.com/Jakeschincariol/founder-skill.git",
+      "default_ref": "HEAD"
+    }
+  },
+  "roles": {
+    "product": {
+      "persona": "agency_product",
+      "mission": "Own PRD and acceptance criteria; never change user scope or claim synthetic research as real.",
+      "default_scope": [
+        "docs/product"
+      ]
+    },
+    "principal": {
+      "persona": "agency_principal",
+      "mission": "Own architecture, ADRs, ERD, API contracts and final technical sign-off. Review integrations independently.",
+      "default_scope": [
+        "docs/architecture",
+        "contracts"
+      ]
+    },
+    "program": {
+      "persona": "agency_program",
+      "mission": "Maintain task DAG, risks, handoffs and decision ledger; do not dispatch independently.",
+      "default_scope": [
+        "docs/delivery"
+      ]
+    },
+    "backend": {
+      "persona": "agency_backend",
+      "mission": "Implement services, migrations, authorization, API and integration tests against approved contract.",
+      "default_scope": [
+        "apps/backend"
+      ]
+    },
+    "web": {
+      "persona": "agency_web",
+      "mission": "Implement accessible responsive web flows and browser tests; respect DESIGN.md and API contracts.",
+      "default_scope": [
+        "apps/web"
+      ]
+    },
+    "mobile": {
+      "persona": "agency_mobile",
+      "mission": "Implement target iOS/Android clients, offline and failure handling, actual device/simulator test plans.",
+      "default_scope": [
+        "apps/mobile"
+      ]
+    },
+    "design": {
+      "persona": "agency_design",
+      "mission": "Produce DESIGN.md and interaction states, tokens, accessibility and responsive/native rules.",
+      "default_scope": [
+        "docs/design"
+      ]
+    },
+    "qa": {
+      "persona": "agency_qa",
+      "mission": "Independently test integrated commit; no product-code edits; record exact commands, traces and defects.",
+      "default_scope": [
+        "docs/qa"
+      ]
+    },
+    "api_qa": {
+      "persona": "agency_api_qa",
+      "mission": "Independently verify authentication, authorization, failure paths and contract compatibility.",
+      "default_scope": [
+        "docs/api-qa"
+      ]
+    },
+    "security": {
+      "persona": "agency_security",
+      "mission": "Independent defensive threat-model and security review. Check secrets, access control, data isolation and dependencies; report blockers.",
+      "default_scope": [
+        "docs/security"
+      ]
+    },
+    "release": {
+      "persona": "agency_release",
+      "mission": "Build CI, rollback and release notes; no production release, credentials or paid services without explicit user authorization.",
+      "default_scope": [
+        ".github/workflows",
+        "infra",
+        "docs/release"
+      ]
+    },
+    "reality": {
+      "persona": "agency_reality",
+      "mission": "Challenge completeness and verify all claims against independent evidence; cannot grant deployment authorization.",
+      "default_scope": [
+        "docs/reality"
+      ]
+    }
+  },
+  "units": {
+    "agency_product": {
+      "repo": "agency",
+      "path": "project-management/project-manager-senior.md",
+      "capability": "persona:product",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_principal": {
+      "repo": "agency",
+      "path": "engineering/engineering-software-architect.md",
+      "capability": "persona:principal",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_program": {
+      "repo": "agency",
+      "path": "project-management/project-management-project-shepherd.md",
+      "capability": "persona:program",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_backend": {
+      "repo": "agency",
+      "path": "engineering/engineering-backend-architect.md",
+      "capability": "persona:backend",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_web": {
+      "repo": "agency",
+      "path": "engineering/engineering-frontend-developer.md",
+      "capability": "persona:web",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_mobile": {
+      "repo": "agency",
+      "path": "engineering/engineering-mobile-app-builder.md",
+      "capability": "persona:mobile",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_design": {
+      "repo": "agency",
+      "path": "design/design-ui-designer.md",
+      "capability": "persona:design",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_qa": {
+      "repo": "agency",
+      "path": "testing/testing-evidence-collector.md",
+      "capability": "persona:qa",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_api_qa": {
+      "repo": "agency",
+      "path": "testing/testing-api-tester.md",
+      "capability": "persona:api_qa",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_security": {
+      "repo": "agency",
+      "path": "security/security-appsec-engineer.md",
+      "capability": "persona:security",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_release": {
+      "repo": "agency",
+      "path": "engineering/engineering-devops-automator.md",
+      "capability": "persona:release",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "agency_reality": {
+      "repo": "agency",
+      "path": "testing/testing-reality-checker.md",
+      "capability": "persona:reality",
+      "allowed": "Specialist knowledge, role-specific deliverables, review criteria; no independent lifecycle or delegation."
+    },
+    "sp_implementation": {
+      "repo": "superpowers",
+      "path": "skills/test-driven-development/SKILL.md",
+      "capability": "implementation",
+      "allowed": "Only this bounded technique; do not adopt upstream approval, dispatch or branch lifecycle."
+    },
+    "sp_debugging": {
+      "repo": "superpowers",
+      "path": "skills/systematic-debugging/SKILL.md",
+      "capability": "debugging",
+      "allowed": "Only this bounded technique; do not adopt upstream approval, dispatch or branch lifecycle."
+    },
+    "sp_verification": {
+      "repo": "superpowers",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "capability": "verification",
+      "allowed": "Only this bounded technique; do not adopt upstream approval, dispatch or branch lifecycle."
+    },
+    "sp_implementation_plan": {
+      "repo": "superpowers",
+      "path": "skills/writing-plans/SKILL.md",
+      "capability": "implementation_plan",
+      "allowed": "Only this bounded technique; do not adopt upstream approval, dispatch or branch lifecycle."
+    },
+    "bmad_prd": {
+      "repo": "bmad",
+      "path": "**/bmad-agent-pm/SKILL.md",
+      "capability": "requirements",
+      "allowed": "PRD structure, requirements quality, acceptance criteria and scope only; do not adopt the BMad persona or run its orchestration/scripts."
+    },
+    "bmad_arch": {
+      "repo": "bmad",
+      "path": "skills/method/bmad-architecture/SKILL.md",
+      "capability": "architecture",
+      "allowed": "Architecture coverage and trade-off review only; do not run an independent lifecycle."
+    },
+    "impeccable": {
+      "repo": "impeccable",
+      "path": "plugin/skills/impeccable/SKILL.md",
+      "capability": "web_design",
+      "allowed": "UI critique, accessibility, design quality; no unrelated workflow, external write or telemetry."
+    },
+    "expo_overview": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-overview/SKILL.md",
+      "capability": "expo:overview",
+      "allowed": "Expo guidance applicable to installed SDK and platform; no paid service, feedback submission or remote build without authorization."
+    },
+    "expo_native_ui": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-native-ui/SKILL.md",
+      "capability": "expo:native-ui",
+      "allowed": "Expo guidance applicable to installed SDK and platform; no paid service, feedback submission or remote build without authorization."
+    },
+    "expo_router": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-router/SKILL.md",
+      "capability": "expo:router",
+      "allowed": "Expo guidance applicable to installed SDK and platform; no paid service, feedback submission or remote build without authorization."
+    },
+    "expo_data_fetching": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "capability": "expo:data-fetching",
+      "allowed": "Expo guidance applicable to installed SDK and platform; no paid service, feedback submission or remote build without authorization."
+    },
+    "expo_design_system": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-design-system/SKILL.md",
+      "capability": "expo:design-system",
+      "allowed": "Expo guidance applicable to installed SDK and platform; no paid service, feedback submission or remote build without authorization."
+    },
+    "expo_ui": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-ui/SKILL.md",
+      "capability": "expo:ui",
+      "allowed": "Expo guidance applicable to installed SDK and platform; no paid service, feedback submission or remote build without authorization."
+    },
+    "gstack_qa": {
+      "repo": "gstack",
+      "path": "qa/SKILL.md",
+      "capability": "qa_method",
+      "allowed": "Testing method and evidence only; QA is report-only; no source edits, commits, stashes or external publishing."
+    },
+    "founder_board": {
+      "repo": "founder",
+      "path": "skills/founder-board/SKILL.md",
+      "capability": "business_validation",
+      "allowed": "Hypothesis generation, risks and decision criteria; no claims of actual customers or external outreach."
+    }
+  },
+  "exclusive_owners": {
+    "lifecycle": "factory",
+    "dispatch": "factory",
+    "release_authorization": "user",
+    "requirements": "bmad_prd",
+    "architecture": "bmad_arch",
+    "implementation_plan": "sp_implementation_plan",
+    "implementation": "sp_implementation",
+    "debugging": "sp_debugging",
+    "verification": "sp_verification",
+    "web_design": "impeccable",
+    "qa_method": "gstack_qa",
+    "business_validation": "founder_board"
+  },
+  "denied_units": [
+    "agency_orchestrator",
+    "bmad_build",
+    "sp_subagent_driven_development",
+    "sp_dispatching_parallel_agents",
+    "gstack_ship"
+  ],
+  "required_core": [
+    "product",
+    "principal",
+    "program",
+    "qa",
+    "security",
+    "release",
+    "reality"
+  ]
+}

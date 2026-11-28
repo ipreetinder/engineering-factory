@@ -1,0 +1,9 @@
+{
+  "name": "family-task-manager",
+  "surfaces": ["backend", "web", "mobile"],
+  "mobile_stack": "expo",
+  "mobile_targets": ["ios", "android"],
+  "new_product": true,
+  "scopes": {},
+  "max_parallel": 3
+}

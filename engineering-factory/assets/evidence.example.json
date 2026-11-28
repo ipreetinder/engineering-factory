@@ -1,0 +1,10 @@
+{
+  "revision": "REPLACE_WITH_FULL_GIT_SHA",
+  "checks": [
+    {"id":"unit","revision":"REPLACE_WITH_FULL_GIT_SHA","status":"not_run","exit_code":null,"command":"REPLACE_WITH_ACTUAL_COMMAND","artifact":"unit.log","sha256":"REPLACE_WITH_ACTUAL_SHA256"}
+  ],
+  "reviews": [
+    {"role":"qa","reviewer":"REPLACE_WITH_ACTUAL_AGENT_ID","revision":"REPLACE_WITH_FULL_GIT_SHA","verdict":"blocked","artifact":"qa.log","sha256":"REPLACE_WITH_ACTUAL_SHA256"}
+  ],
+  "unresolved_blockers": ["Example only; no tests have been executed"]
+}
