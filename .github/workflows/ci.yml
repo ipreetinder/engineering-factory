@@ -18,3 +18,23 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - run: python -m unittest discover -s tests -v
       - run: python engineering-factory/scripts/factory.py plan --project examples/full-stack.json
+      - run: python tests/smoke/run_demo.py --fixture --output "$RUNNER_TEMP/factory-fixture"
+  live-upstream-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/smoke/run_demo.py --output "$RUNNER_TEMP/factory-live"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-upstream-smoke-evidence
+          path: |
+            ${{ runner.temp }}/factory-live/report.json
+            ${{ runner.temp }}/factory-live/red.log
+            ${{ runner.temp }}/factory-live/green.log
+            ${{ runner.temp }}/factory-live/product/qa.log
+          if-no-files-found: warn

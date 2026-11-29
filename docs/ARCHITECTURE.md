@@ -1,3 +1,5 @@
+> Historical V2 documentation. For the current V2.1 default bootstrap and invocation flow, see [README](../README.md) and [V2.1 validation](V2_1_TEST_REPORT.md).
+
 # Engineering Factory V2 — technical design
 
 ## Goals and scope

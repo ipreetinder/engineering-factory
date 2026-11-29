@@ -1,0 +1,175 @@
+{
+  "version": 1,
+  "verified": "2026-11-28",
+  "note": "Commit and entrypoint blob IDs checked via GitHub contents API. Not blanket approval of commands or complete native workflows.",
+  "repositories": {
+    "agency": {
+      "url": "https://github.com/msitarzewski/agency-agents.git",
+      "commit": "8ae6164602c95ca78828b148b9052460ee426885"
+    },
+    "superpowers": {
+      "url": "https://github.com/obra/superpowers.git",
+      "commit": "22f0b463e7a5e579904dd6211a520321035526f7"
+    },
+    "bmad": {
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD.git",
+      "commit": "e435a22574fe55722841086e5566420178b98df3"
+    },
+    "gstack": {
+      "url": "https://github.com/garrytan/gstack.git",
+      "commit": "0b7af8acfd2756e4ad99b6080c93844f88943c8f"
+    },
+    "impeccable": {
+      "url": "https://github.com/pbakaus/impeccable.git",
+      "commit": "89dd7ea1627fa5a68fc528212293fa9e46ee8972"
+    },
+    "expo": {
+      "url": "https://github.com/expo/skills.git",
+      "commit": "8f2b6c0c65533e695243aa401eaa1cb6f1fe86c2"
+    },
+    "founder": {
+      "url": "https://github.com/Jakeschincariol/founder-skill.git",
+      "commit": "fd9385b0cfe1b96bebce3898fbd506d73eff5a9d"
+    }
+  },
+  "units": {
+    "agency_product": {
+      "repo": "agency",
+      "path": "project-management/project-manager-senior.md",
+      "blob": "52bb3a7012fb249e30a2d2f6ae3ed3287e6024d1"
+    },
+    "agency_principal": {
+      "repo": "agency",
+      "path": "engineering/engineering-software-architect.md",
+      "blob": "1a69148c99b2c170e36e035a0c7a341e98e634e9"
+    },
+    "agency_program": {
+      "repo": "agency",
+      "path": "project-management/project-management-project-shepherd.md",
+      "blob": "e2b625a8905b90bd1c4a05aa23014a08621d1370"
+    },
+    "agency_backend": {
+      "repo": "agency",
+      "path": "engineering/engineering-backend-architect.md",
+      "blob": "e9272ed505b03f8487fc78715d69847b9a7c0d06"
+    },
+    "agency_web": {
+      "repo": "agency",
+      "path": "engineering/engineering-frontend-developer.md",
+      "blob": "7fc1a355bf6cc53b5f2b8b58db52ae2860fc0616"
+    },
+    "agency_mobile": {
+      "repo": "agency",
+      "path": "engineering/engineering-mobile-app-builder.md",
+      "blob": "71cc10024f07a0c6a19aed9f7e495284f7ce5e6a"
+    },
+    "agency_design": {
+      "repo": "agency",
+      "path": "design/design-ui-designer.md",
+      "blob": "6744e81bf2d64a4b22881eace74d8438045dca6e"
+    },
+    "agency_qa": {
+      "repo": "agency",
+      "path": "testing/testing-evidence-collector.md",
+      "blob": "321ce36bd2586254b0d7194c5f62965204170532"
+    },
+    "agency_api_qa": {
+      "repo": "agency",
+      "path": "testing/testing-api-tester.md",
+      "blob": "9b9efe53685b250e0c66fd99c71921fd0827355b"
+    },
+    "agency_security": {
+      "repo": "agency",
+      "path": "security/security-appsec-engineer.md",
+      "blob": "f7b2d4dece5d32a84137411f2b8a9b7f7e962aad"
+    },
+    "agency_release": {
+      "repo": "agency",
+      "path": "engineering/engineering-devops-automator.md",
+      "blob": "7fc31412e10eb5985e79cc3581ee1e42b5b6a7de"
+    },
+    "agency_reality": {
+      "repo": "agency",
+      "path": "testing/testing-reality-checker.md",
+      "blob": "e534cfbd20d3115d5265387f19db7d3b25649421"
+    },
+    "sp_implementation": {
+      "repo": "superpowers",
+      "path": "skills/test-driven-development/SKILL.md",
+      "blob": "46838cc9e893c06259e3bdad0fc2425b36242f15",
+      "required_refs": {
+        "writing-good-tests.md": "d3c4482fd30b4f9084bb61545fe73939a7502c28"
+      }
+    },
+    "sp_debugging": {
+      "repo": "superpowers",
+      "path": "skills/systematic-debugging/SKILL.md",
+      "blob": "62fc752aaef59a8bbed5d305f4cadc60f8ae07ed"
+    },
+    "sp_verification": {
+      "repo": "superpowers",
+      "path": "skills/verification-before-completion/SKILL.md",
+      "blob": "7d45333cc4a49c57a80df6c1fe2fa777a207afbc"
+    },
+    "sp_implementation_plan": {
+      "repo": "superpowers",
+      "path": "skills/writing-plans/SKILL.md",
+      "blob": "4cf0275d88d67aa4ef09f4bbca9970ed6ff74a00"
+    },
+    "bmad_prd": {
+      "repo": "bmad",
+      "path": "skills/method/bmad-agent-pm/SKILL.md",
+      "blob": "b760cf8fa4b7dfe6bdb0ca3935181c1a92c4817c"
+    },
+    "bmad_arch": {
+      "repo": "bmad",
+      "path": "skills/method/bmad-architecture/SKILL.md",
+      "blob": "394251cd938ba20d23706ff5d51dc9bd2e7984bf"
+    },
+    "impeccable": {
+      "repo": "impeccable",
+      "path": "plugin/skills/impeccable/SKILL.md",
+      "blob": "c5fc29657c6af9c6485f0725472c3cf0a6b8bd9c"
+    },
+    "expo_overview": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-overview/SKILL.md",
+      "blob": "2f4a6b6b8fd454bbca77210fc5a9b6c37540ddf8"
+    },
+    "expo_native_ui": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-native-ui/SKILL.md",
+      "blob": "8d18f89a9f9074f9c24809cb6f5d29ab6676f635"
+    },
+    "expo_router": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-router/SKILL.md",
+      "blob": "37e6df8e7d046b2cd0ef0c29addf1ffe3e762704"
+    },
+    "expo_data_fetching": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-data-fetching/SKILL.md",
+      "blob": "19c214e95dd7e061f39d0ee38970e683d5e2a967"
+    },
+    "expo_design_system": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-design-system/SKILL.md",
+      "blob": "dd3da25db22e56b5884b7813d5246f08d39b6f2e"
+    },
+    "expo_ui": {
+      "repo": "expo",
+      "path": "plugins/expo/skills/expo-ui/SKILL.md",
+      "blob": "b533c3b5cbe791b3523000e3b21bf7164853e6de"
+    },
+    "gstack_qa": {
+      "repo": "gstack",
+      "path": "qa/SKILL.md",
+      "blob": "8c91a5b40af9839337c985a774881866be061a77"
+    },
+    "founder_board": {
+      "repo": "founder",
+      "path": "skills/founder-board/SKILL.md",
+      "blob": "7a11afb60931919249814d6cf97c83d76edca1ea"
+    }
+  }
+}

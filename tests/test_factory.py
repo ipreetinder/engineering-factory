@@ -120,8 +120,9 @@ class SupplyChain(unittest.TestCase):
     def test_ambiguous_source(self):
         def extra(root):
             p=root/'other/bmad-agent-pm/SKILL.md';p.parent.mkdir(parents=True);p.write_text('ambiguous')
-        sha=seed(self.state,REG,self.plan,'bmad',extra)
-        with self.assertRaisesRegex(f.FactoryError,'ambiguous'):f.candidate(self.state,REG,self.plan,'bmad',sha)
+        r=copy.deepcopy(REG);r['units']['bmad_prd']['path']='**/bmad-agent-pm/SKILL.md'
+        sha=seed(self.state,r,self.plan,'bmad',extra)
+        with self.assertRaisesRegex(f.FactoryError,'ambiguous'):f.candidate(self.state,r,self.plan,'bmad',sha)
     def test_mutable_pin_rejected(self):
         with self.assertRaises(f.FactoryError):f.candidate(self.state,REG,self.plan,'agency','main')
     def test_missing_path_after_expanding_project(self):

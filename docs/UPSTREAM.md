@@ -1,3 +1,5 @@
+> V2.1 exact commits and entrypoint blob IDs are pinned in `engineering-factory/registry/catalog.json`. The BMad PM selector is now `skills/method/bmad-agent-pm/SKILL.md`; see the current README for automatic bootstrap.
+
 # Upstream sources and adapters
 
 These links identify the source repositories and upstream documents consulted during design. The CLI fetches an exact commit only after explicit approval (or fetches a candidate for review). It does not vendor upstream code, execute upstream installers, or claim that each project's full native workflow is installed. Actual upstream checkout/commit integrity and all path selectors require live first-run verification.

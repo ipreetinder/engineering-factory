@@ -218,7 +218,7 @@
     },
     "bmad_prd": {
       "repo": "bmad",
-      "path": "**/bmad-agent-pm/SKILL.md",
+      "path": "skills/method/bmad-agent-pm/SKILL.md",
       "capability": "requirements",
       "allowed": "PRD structure, requirements quality, acceptance criteria and scope only; do not adopt the BMad persona or run its orchestration/scripts."
     },
