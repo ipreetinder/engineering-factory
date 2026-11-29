@@ -6,3 +6,7 @@ __pycache__/
 .env
 .env.*
 .DS_Store
+.agents/skills/ef-*/
+.claude/skills/ef-*/
+.codex/agents/ef2_*.toml
+.claude/agents/ef2-*.md

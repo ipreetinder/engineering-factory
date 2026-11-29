@@ -1,106 +1,93 @@
-# Engineering Factory V2
+# Engineering Factory V2.1
 
-An Agent Skills package and Python control plane for assembling engineering specialists to deliver backend services, web applications and mobile apps. **One orchestrator. Real upstream roles. Explicit capability ownership. Verified dependency inputs. Evidence-based delivery.**
+An Agent Skills package and Python control plane for building software with specialist engineering teams. **Automatic pinned dependency installation, actual scoped skill invocation, and evidence-based delivery.**
 
-This is not a hosted service or independent LLM runtime. It prepares a team and instructions for a capable agent host (Codex recommended). It does not itself call an LLM, spawn agents, execute the product's tests, deploy software or authenticate reviewer statements.
+V2 required manual approval of every external repository and only pointed agents at Markdown files. V2.1 fixes the default path: `bootstrap` installs the selected pinned dependencies and generates executable `invoke` commands. Every specialist must invoke assigned sources and record how they applied them. The final verification command checks invocation evidence as well as delivery evidence.
 
-## Quick start (Codex)
+## Quick start
 
-Prerequisites: Python 3.11+, Git, a Codex host with terminal and subagents enabled, network access for first-time dependency discovery. No Python packages to install.
+Prerequisites: Python 3.11+, Git (or an authorized GitHub connector and a byte-exact snapshot), a capable agent host, and network permission for first-time retrieval. No Python packages required. Copy the entire `engineering-factory/` directory into the host's skills directory, such as `.agents/skills/engineering-factory/` for Codex or `.claude/skills/engineering-factory/` for Claude Code. Include scripts, registry, assets and references, not just SKILL.md.
 
-1. Clone or unpack this repository. Copy the **entire** `engineering-factory/` folder into the target product's `.agents/skills/engineering-factory/`. Keep registry, assets, scripts and references together. For other hosts, copy to the host's Agent Skills directory; native agent registration differs by host.
-2. From the target project, create a config based on `engineering-factory/assets/project.example.json` (select surfaces, native targets, stack and actual project path ownership). The state directory is private local storage: ignore it in Git or put it outside the product repo. For example, on macOS/Linux:
+In the product repository:
 
 ```bash
 SKILL="$PWD/.agents/skills/engineering-factory"
 STATE="$HOME/.local/share/engineering-factory/my-product"
-cp "$SKILL/assets/project.example.json" "$PWD/factory-project.json"
-# Edit factory-project.json to match your product before continuing.
-python3 "$SKILL/scripts/factory.py" plan --project factory-project.json
+cp "$SKILL/assets/project.example.json" factory-project.json
+# Edit config to reflect actual project surfaces, targets and owned paths.
+python3 "$SKILL/scripts/factory.py" bootstrap --project factory-project.json \
+  --state "$STATE" --project-root "$PWD" --runtime codex
 ```
 
-3. For each repository required by the plan, discover and review a candidate. First-time source approval is deliberate; no mutable upstream HEAD is trusted automatically. `inspect --fetch` performs a shallow bare fetch from the registry's explicit GitHub URL, does not run upstream code or check out files, and emits candidate text and hashes. Review the candidate Markdown, source commit, license, and necessary references before approving.
+Use `--runtime claude` for Claude Code or `--runtime portable` for ChatGPT Work and other agent hosts. Invoke Engineering Factory by name or `$engineering-factory` in a supporting host. The master skill runs bootstrap automatically. No individual dependency approval loop is needed for the built-in catalog. The command does not bypass host network or tool permissions. `--offline` uses an already cached exact Git commit. For connector-only environments follow [connector bootstrap](engineering-factory/references/connector-bootstrap.md) and use `--snapshot`.
 
-```bash
-python3 "$SKILL/scripts/factory.py" inspect --project factory-project.json \
-  --state "$STATE" --repo agency --fetch
-# Read $STATE/candidates/agency/<commit>/manifest.json and the selected *.md files.
-# Replace the placeholder with the full 40-character reviewed commit from inspect.
-PIN='<reviewed full commit SHA>'
-python3 "$SKILL/scripts/factory.py" approve --project factory-project.json \
-  --state "$STATE" --repo agency --commit "$PIN" --confirm-commit "$PIN"
-```
+Bootstrap returns `run_directory`, `installed_repositories`, `installed_units`, `native_wrappers`, `native_agents`, and the dispatch manifest. It selects only applicable roles and techniques. Project-local native registrations are run-scoped; restart/reload the host if necessary, or dispatch the generated packets to generic runtime-native subagents with the exact instructions. The portable invoke path works immediately. Keep generated `.agents/skills/ef-*`, `.claude/skills/ef-*`, `.codex/agents/ef2_*.toml`, `.claude/agents/ef2-*` and dependency state out of product Git; archive old generated files when changing runs. No unrelated files are overwritten.
 
-Repeat for `superpowers`, `bmad`, `gstack` and applicable `impeccable`, `expo`, `founder` repositories. The `plan` command lists required units; `registry/registry.json` maps units to repos and source paths. The supplied `registry/dependencies.lock.json` is an empty template, not a verified upstream lock. Approvals are recorded in `$STATE/dependencies.lock.json`. Review once per commit and set of needed source paths; subsequent runs reuse the approved versions. If an upstream path changes, inspection fails closed. Review changes to the trusted registry rather than substituting unreviewed files. For reproducibility across machines, distribute the reviewed lock (not the candidate cache) through a private, trusted channel; use `prepare --fetch` to retrieve exact approved commits into the new state directory. The cache and state must be owned by the trusted local user, not a project or agent with untrusted write access.
-
-4. Generate the exact specialist packets and (optionally) Codex-native configurations:
-
-```bash
-python3 "$SKILL/scripts/factory.py" prepare --project factory-project.json \
-  --state "$STATE" --codex-project "$PWD"
-```
-
-Open the manifest and inspect each assigned source for semantic conflicts, then start Codex in the target repository and invoke `$engineering-factory` (or explicitly ask to use the skill). Generated agent configs contain absolute paths to pinned material; do not commit those project-local configs or move the state directory. Restart/reload the host if newly created native agent configs are not discovered. The manager uses only the roles listed in this run's manifest; old generated configs must be removed or archived before preparing changed configurations. `prepare` never overwrites differing configs. Other runtimes can use generated Markdown packets with their native agent creation mechanism. When no native subagents exist, the manager must report sequential operation rather than claim independent agents.
-
-Example request:
-
-> Use Engineering Factory to implement a family task manager with a backend, responsive web UI and Expo iOS/Android clients. Maintain the PRD, ERD, API contracts, design system and task ledger. Delegate only after the API contract is frozen. Run actual integration, browser and native tests. Require independent QA, security, Reality Checker and principal sign-off. Do not spend money, publish or deploy without my approval.
-
-## Architecture
+## How it works
 
 ```text
-                        Factory manager (sole orchestrator)
-                                       |
-                plan -> dependency review -> approved commit lock
-                                       |
-                         scope / conflict resolution
-                                       |
-                 Agency persona + bounded specialist references
-                                       |
-                  runtime-native agents and isolated worktrees
-                                       |
-                    integrated revision -> independent evidence
-                                       |
-                         principal sign-off / user release
+User goal → plan → bootstrap (verify pinned entrypoints + references)
+                    → Agency personas + scoped native wrappers / role packets
+                    → manager assigns actual task IDs and invokes specialists
+                    → invoke → raw upstream skill text in agent context
+                    → actual work / tests → ack → audit task
+                    → independent reviews → verify run + delivery evidence
 ```
 
-| Framework | Owned responsibility | Activation |
+| Framework | Responsibility | Activation |
 |---|---|---|
-| The Agency | All specialist base role definitions | Required for every role |
-| BMad | Requirements/PRD and architecture | Required for planning roles |
-| Superpowers | Implementation planning, TDD, debugging and verification | Required for engineering roles |
-| Impeccable | Web UI design and critique | Web projects |
-| Expo | SDK-specific mobile design, navigation and data handling | Expo projects only |
-| GStack | QA procedure and evidence | Required for QA roles; report-only |
-| Founder Skill | Product risk and hypotheses | New products only |
+| The Agency | Real specialist personas | Every role |
+| BMad | Requirements and architecture | Planning roles |
+| Superpowers | Planning, TDD, debugging, verification | Engineering/review roles |
+| Impeccable | Web UI quality | Web projects |
+| Expo Skills | Applicable SDK and native UI | Expo projects |
+| GStack | Report-only QA method | QA roles |
+| Founder Skill | Product risk hypotheses | New products |
 
-Upstream Markdown is used as scoped reference rather than globally registering or invoking independent workflows. This is intentional: many upstream skills require scripts and additional references when run natively. Factory does **not** run those full native workflows. Approve and add subordinate materials to the trusted registry if a selected technique requires them; otherwise stop affected work. No paid service, telemetry, deployment or external communication is implied by selecting a skill.
+The shipped catalog pins seven repositories and 27 actual entrypoint blob IDs, checked at immutable GitHub commits. Bootstrap retrieves only selected sources (16 entrypoints across four repositories for the backend example). Original upstream text is installed in a private run directory. Git mode retains adjacent Markdown supporting documentation, including the TDD reference. Upstream scripts, installers, telemetry and independent orchestration are not executed; those require separate explicit authorization and review. Native wrappers provide scoped invocation of real text rather than unrestricted execution of competing frameworks. Not every full upstream workflow can run without its own tool setup; report missing required capabilities as blocked.
 
-Known conflict rules: Factory excludes Agency's orchestrator, BMad build orchestrator, Superpowers dispatcher/subagent lifecycle, and GStack ship; one capability owner per active technique. BMad cannot schedule engineering tasks; Impeccable cannot override the approved design contract; GStack QA cannot edit implementation; Expo cannot mandate remote paid builds. Deterministic validation rejects declared collisions. Semantic conflicts require human/agent review of the pinned text before dispatch. This is not a security sandbox or proof of prompt-injection resistance.
+## Invocation evidence
 
-See `engineering-factory/references/policy.md`, `engineering-factory/references/operating-model.md`, and `docs/ARCHITECTURE.md` for lifecycle, ownership and threat model. `docs/TEST_REPORT.md` explains exactly what was executed.
+For each assignment use the role packet and the commands in `dispatch.json` (replace `TASK_ID` with the real task ID). For example, after bootstrap set RUN to the returned run directory:
 
-## Verify a delivery record
+```bash
+python3 "$SKILL/scripts/factory.py" invoke --run "$RUN" --role backend \
+  --task API-1 --unit sp_implementation
+python3 "$SKILL/scripts/factory.py" invoke --run "$RUN" --role backend \
+  --task API-1 --unit sp_implementation --reference writing-good-tests.md
+```
 
-`verify` validates metadata, required check and reviewer coverage, revision consistency, zero exit status, passing verdicts, distinct reviewer identities, artifact hashes and unresolved blockers. Actual test execution and reviewer authentication are the responsibility of the runtime and product CI. It always returns `release_authorized: false`.
+The CLI emits original verified upstream instructions; the agent must read stdout and apply the permitted technique. For each assigned unit, after producing real artifacts, run:
+
+```bash
+python3 "$SKILL/scripts/factory.py" ack --run "$RUN" --role backend --task API-1 \
+  --unit sp_implementation --artifact-root "$PWD" --artifact reports/api-1.log \
+  --guidance 'Recorded actual expected RED test failure and GREEN suite after implementation.'
+python3 "$SKILL/scripts/factory.py" audit --run "$RUN" --role backend --task API-1 --artifact-root "$PWD"
+```
+
+Audit fails unless all required entrypoints and required supporting references were read and acknowledged against existing unchanged task artifacts. Receipts prove CLI source reads, not that an LLM internalized them. Application acknowledgments are attestations. Keep actual logs, code diffs, test traces and reviewer identity separately.
+
+Final sign-off requires every assigned role and completed task in `tasks.json` (array of `{"role":"backend","task":"API-1"}` entries), actual test/review evidence and the integrated revision:
 
 ```bash
 python3 "$SKILL/scripts/factory.py" verify --project factory-project.json \
-  --revision '<full integrated commit SHA>' --evidence evidence.json \
-  --evidence-root ./reports
+  --run "$RUN" --tasks tasks.json --artifact-root "$PWD" \
+  --revision '<full integrated commit SHA>' --evidence evidence.json --evidence-root ./reports
 ```
 
-Evidence shape (`engineering-factory/assets/evidence.example.json` is a deliberately incomplete illustrative record, not a passing report). Include a separate entry for every `required_checks` and `required_reviewers` ID from `plan`. All artifacts must exist under the evidence root and have matching SHA-256. Do not fabricate evidence or use the example to claim a real run.
+`verify` checks required checks/reviewers, revision consistency, artifact hashes and invocation coverage. It does not run tests, authenticate reviewers or authorize release. `--legacy-evidence-only` is for V2 historical records, not normal V2.1 execution. Inspect/approve/prepare remain available for custom legacy dependency review.
 
-## Local tests and CI
+## Tests and integration smoke
 
 ```bash
 python3 -m unittest discover -s tests -v
-python3 engineering-factory/scripts/factory.py plan --project examples/full-stack.json
+python3 tests/smoke/run_demo.py --fixture --output /tmp/factory-fixture-demo
+python3 tests/smoke/run_demo.py --output /tmp/factory-live-demo
 ```
 
-CI runs the offline regression suite on Python 3.11–3.13. Tests use **synthetic local Git fixtures**, not the actual upstream agent repositories. No network or LLM account is required. Live upstream resolution, native runtime discovery, agent coordination, and end-to-end app delivery require a separate integration run in a connected environment.
+The fixture run uses synthetic local Git sources, actual CLI invocation/ack/audit and a real loopback HTTP task API with RED→GREEN tests and a QA rerun. The live run uses the same driver and actual pinned upstream Git commits. The smoke driver is scripted, **not a real LLM agent runtime**; it intentionally rejects full-team sign-off when only backend and QA are exercised. CI runs offline regressions and the live-upstream smoke job. Check [the V2.1 report](docs/V2_1_TEST_REPORT.md) for observed results, not just planned checks.
 
-## Attribution and license
+## Security and provenance
 
-See `docs/UPSTREAM.md`. No upstream agent text or code is bundled; only repository URLs, path selectors, Factory policies, original software and synthetic test fixtures are included. Upstream sources retain their own licenses and terms. No third-party framework is endorsed by or affiliated with Engineering Factory. The original Factory code is provided without warranty. No license for public redistribution has been selected by the repository owner; review licensing before publishing publicly.
+Read [policy](engineering-factory/references/policy.md), [operating model](engineering-factory/references/operating-model.md) and [upstream attribution](docs/UPSTREAM.md). No upstream source is bundled or published, only immutable repository/path/blob metadata and original Factory code. Updating the catalog requires explicit review and regression testing. Native wrapper generation and role dispatch do not provide an OS sandbox or guarantee semantic adherence. The host must enforce permissions, workspace isolation and independent verification. The original code is provided without warranty; no license for redistribution has been selected by the repository owner.

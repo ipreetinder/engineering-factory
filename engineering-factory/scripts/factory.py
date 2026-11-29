@@ -278,13 +278,13 @@ def approve(state,r,pl,repo,sha,confirmation):
     dump(Path(state)/'dependencies.lock.json',lock)
     return reviewed
 
-def prepare(state,r,pl,allow_fetch=False,codex_project=None):
+def prepare(state,r,pl,allow_fetch=False,codex_project=None,lock_override=None,sources_override=None,manifest_extra=None):
     state=Path(state).resolve()
-    lock=get_lock(state)
+    lock=get_lock(state) if lock_override is None else lock_override
     require(lock.get('version')==2,'Unsupported lock version')
-    sources={}
+    sources={} if sources_override is None else sources_override
     missing=[]
-    for uid in pl['required_units']:
+    for uid in ([] if sources_override is not None else pl['required_units']):
         unit=r['units'][uid]; repo=unit['repo']; pin=lock['repositories'].get(repo)
         if not pin or uid not in pin.get('files',{}):
             missing.append(uid); continue
@@ -299,8 +299,9 @@ def prepare(state,r,pl,allow_fetch=False,codex_project=None):
         require(pin['files'][uid]=={'path':name,'sha256':digest(data)},f'Pin mismatch for {uid}')
         sources[uid]={'repo':repo,'commit':pin['commit'],'path':name,'sha256':digest(data),'content':data.decode('utf-8'),'capability':unit['capability'],'allowed':unit['allowed']}
     require(not missing,'Unapproved required units: '+', '.join(missing))
+    require(set(sources)==set(pl['required_units']),'Resolved source coverage mismatch')
     # Output is content-addressed; no stale role can accidentally survive a changed plan.
-    manifest={**pl,'sources':{k:{a:b for a,b in v.items() if a!='content'} for k,v in sources.items()}}
+    manifest={**pl,'sources':{k:{a:b for a,b in v.items() if a!='content'} for k,v in sources.items()},**(manifest_extra or {})}
     run_id=digest(json.dumps(manifest,sort_keys=True).encode())[:20]
     run=under(state,'runs/'+run_id)
     manifest['run_id']=run_id
@@ -369,16 +370,42 @@ def main(argv=None):
         if cmd=='approve':q.add_argument('--confirm-commit',required=True)
         if cmd=='prepare':q.add_argument('--fetch',action='store_true');q.add_argument('--codex-project',type=Path)
         if cmd=='verify':
-            q.add_argument('--evidence',type=Path,required=True);q.add_argument('--revision',required=True);q.add_argument('--evidence-root',type=Path,required=True)
+            q.add_argument('--evidence',type=Path,required=True);q.add_argument('--revision',required=True);q.add_argument('--evidence-root',type=Path,required=True);q.add_argument('--run',type=Path);q.add_argument('--tasks',type=Path);q.add_argument('--artifact-root',type=Path);q.add_argument('--legacy-evidence-only',action='store_true')
+    q=sub.add_parser('bootstrap');q.add_argument('--project',required=True,type=Path);q.add_argument('--state',required=True,type=Path);q.add_argument('--project-root',type=Path);q.add_argument('--runtime',choices=('portable','codex','claude'),default='portable');q.add_argument('--offline',action='store_true');q.add_argument('--snapshot',type=Path,help='Exact pinned base64 contents exported via GitHub connector')
+    for cmd in ('invoke','ack','audit'):
+        q=sub.add_parser(cmd);q.add_argument('--run',required=True,type=Path);q.add_argument('--role',required=True);q.add_argument('--task',required=True)
+        if cmd in ('invoke','ack'):q.add_argument('--unit',required=True)
+        if cmd=='invoke':q.add_argument('--reference')
+        if cmd in ('ack','audit'):q.add_argument('--artifact-root',required=True,type=Path)
+        if cmd=='ack':q.add_argument('--artifact',required=True);q.add_argument('--guidance',required=True)
     args=parser.parse_args(argv)
     try:
+        if args.cmd in ('bootstrap','invoke','ack','audit'):
+            # Use this module instance, including when launched as __main__.
+            sys.modules.setdefault('factory',sys.modules[__name__])
+            import activation as a
+            if args.cmd=='invoke':
+                a.invoke(args.run,args.role,args.task,args.unit,args.reference);return 0
+            if args.cmd=='ack':result=a.acknowledge(args.run,args.role,args.task,args.unit,args.artifact_root,args.artifact,args.guidance)
+            elif args.cmd=='audit':result=a.audit(args.run,args.role,args.task,args.artifact_root)
+            else:
+                r=validate_registry(load(args.registry));pl=plan(load(args.project),r)
+                result=a.bootstrap(args.state,r,pl,load(a.CATALOG),args.project_root,args.runtime,args.offline,args.snapshot)
+            print(json.dumps(result,indent=2,sort_keys=True,ensure_ascii=False));return 0
         r=validate_registry(load(args.registry));pl=plan(load(args.project),r)
         if args.cmd=='plan':result=pl
         elif args.cmd=='inspect':result=candidate(args.state,r,pl,args.repo,args.commit,args.fetch)
         elif args.cmd=='approve':
             require(isinstance(args.commit,str) and SHA.fullmatch(args.commit),'Approval requires immutable --commit');result=approve(args.state,r,pl,args.repo,args.commit,args.confirm_commit)
         elif args.cmd=='prepare':result=prepare(args.state,r,pl,args.fetch,args.codex_project)
-        else:result=verify(pl,load(args.evidence),args.revision,args.evidence_root)
+        else:
+            if not args.legacy_evidence_only:
+                require(args.run and args.tasks and args.artifact_root,'V2.1 verification requires --run, --tasks and --artifact-root (legacy records only: --legacy-evidence-only)')
+                sys.modules.setdefault('factory',sys.modules[__name__]);import activation as a
+                require(load(args.run/'manifest.json')['project']==pl['project'],'Invocation run project mismatch')
+                invocation=a.audit_run(args.run,load(args.tasks),args.artifact_root)
+            result=verify(pl,load(args.evidence),args.revision,args.evidence_root)
+            if not args.legacy_evidence_only:result['skill_invocations']=invocation
         print(json.dumps(result,indent=2,sort_keys=True,ensure_ascii=False));return 0
     except (FactoryError,OSError,ValueError,KeyError,TypeError,AttributeError) as exc:
         print('BLOCKED: '+str(exc),file=sys.stderr);return 2
